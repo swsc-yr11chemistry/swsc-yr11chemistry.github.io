@@ -89,11 +89,11 @@ $('.chk',q).onclick=function(){chk(false)};inp.onkeydown=function(e){if(e.key===
 var s=S.q[q.dataset.qid];if(s){inp.value=s.v||'';if(s.c)chk(true)}});
 
 $$('.coefq').forEach(function(q){q.dataset.qid='q'+(qn++);var ins=$$('input.cf',q),fb=$('.fb',q),rv=$('.reveal',q),want=q.dataset.ans.split(',').map(Number);
-function chk(silent){var got=ins.map(function(i){var v=i.value.trim();return v===''?1:parseInt(v,10)});fb.hidden=false;
-if(got.some(function(g){return !(g>0)})){fb.className='fb info';fb.innerHTML='Use whole numbers only. Leave a box empty if the number is 1.';return}
-var same=got.every(function(g,i){return g===want[i]}),k=got[0]/want[0],mult=got.every(function(g,i){return Math.abs(g-want[i]*k)<1e-9});
+function chk(silent){var got=ins.map(function(i){var v=i.value.trim();if(v==='')return 1;var m=v.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);if(m)return parseFloat(m[1])/parseFloat(m[2]);return /^\d+(\.\d+)?$/.test(v)?parseFloat(v):NaN});fb.hidden=false;
+if(got.some(function(g){return !(g>0)})){fb.className='fb info';fb.innerHTML='Enter a positive number, such as 3 or 7/2. Leave a box empty if the number is 1.';return}
+var same=got.every(function(g,i){return Math.abs(g-want[i])<1e-9}),k=got[0]/want[0],mult=got.every(function(g,i){return Math.abs(g-want[i]*k)<1e-9});
 if(same){fb.className='fb ok';fb.innerHTML='<b>Balanced.</b> Check your atom count against the worked answer below.'}
-else if(mult){fb.className='fb info';fb.innerHTML='<b>Balanced, but not in the lowest whole numbers.</b> Divide every number by the same amount.'}
+else if(mult){fb.className='fb info';fb.innerHTML='<b>Balanced.</b> Fractions and multiples are fine. The worked answer below shows the lowest whole numbers.'}
 else{fb.className='fb no';fb.innerHTML='<b>Not balanced yet.</b> Count each type of atom on both sides again.'}
 rv.hidden=false;if(!silent)setQ(q,{v:ins.map(function(i){return i.value}),c:1})}
 $('.chk',q).onclick=function(){chk(false)};

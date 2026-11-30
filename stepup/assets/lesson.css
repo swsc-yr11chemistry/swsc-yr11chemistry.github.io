@@ -226,7 +226,7 @@ h3{font-family:var(--body);font-weight:700}
 .pbar i{background:var(--acc2)}
 
 .eqn{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:19px;line-height:2}
-.cf{width:46px;font:inherit;font-size:18px;text-align:center;border:2px solid var(--line);border-radius:4px;padding:2px 4px;background:var(--bg);color:var(--ink)}
+.cf{width:62px;font:inherit;font-size:18px;text-align:center;border:2px solid var(--line);border-radius:4px;padding:2px 4px;background:var(--bg);color:var(--ink)}
 svg .gl{stroke:var(--line);stroke-width:1}
 svg .axl{stroke:var(--ink);stroke-width:2}
 svg .cv{stroke:var(--acc);stroke-width:3;fill:none}
