@@ -559,7 +559,8 @@ const cur2=cur>=0?weeks[cur]:null;
 document.getElementById("terms").innerHTML=TERMS.map((t,ti)=>{
   const pills=[...new Set(t.weeks.map(w=>w.aos))].map(a=>AOS[a][0]).join(" · ");
   const nAs=t.weeks.reduce((n,w)=>n+(w.as||[]).filter(a=>!a.check).length,0);
-  const isOpen=cur2?cur2.ti===ti:(startIdx>=0&&weeks[startIdx].ti===ti);let last=null;
+  const hold=t.weeks.every(w=>w.end<=today)&&t.weeks.some(w=>w.items.some(x=>x.k==="h"))&&TERMS[ti+1]&&parse(TERMS[ti+1].start)>today;
+  const isOpen=hold||(cur2?cur2.ti===ti:(startIdx>=0&&weeks[startIdx].ti===ti));let last=null;
   const rows=t.weeks.map(w=>{
     let head="";if(w.aos!==last){head=`<div class="aosb"><i class="sw" style="background:var(--${w.aos})"></i><b>${AOS[w.aos][0]}</b><span>${AOS[w.aos][1]}</span></div>`;last=w.aos;}
     const revOnly=w.items.length&&w.items.every(x=>x.k==="r");
@@ -568,8 +569,8 @@ document.getElementById("terms").innerHTML=TERMS.map((t,ti)=>{
     const hwh=hw.length&&!revOnly?`<div class="hwline"><span class="hwlab2">Homework</span><ul class="items hwitems">${hw.map(x=>itemHTML(x,w.aos)).join("")}</ul></div>`:"";
     const all=(w.as||[]).map(asHTML).join("")+its;
     const ev=w.ev?`<div class="ev">${w.ev.join(" · ")}</div>`:"";
-    return head+`<article class="wk${w.now?" now":""}${w.end<=today?" past":""}" style="--c:var(--${w.aos})" id="${w.id}"><div class="when"><b>Week ${w.n}</b><span>${fmt(w.mon)}</span>${w.now?`<span class="nowtag">This week</span>`:""}</div><div>${all?`<ul class="items">${all}</ul>`:`<span class="empty">No lessons planned</span>`}${hwh}${ev}</div></article>`;}).join("");
-  return `<details class="term-d${t.weeks.every(w=>w.end<=today)?" past":""}" id="term-${ti}"${isOpen?" open":""}><summary><span class="tn">${t.name}<small>${t.range}</small></span><span class="chev">›</span><span class="ts"><span>${pills}${nAs?` · ${nAs} assessment${nAs>1?"s":""}`:""}</span></span></summary><div class="tbody">${rows}${t.after?`<div class="hol">${t.after}</div>`:""}</div></details>`;}).join("");
+    return head+`<article class="wk${w.now?" now":""}${w.end<=today&&!(hold&&w.items.some(x=>x.k==="h"))?" past":""}" style="--c:var(--${w.aos})" id="${w.id}"><div class="when"><b>Week ${w.n}</b><span>${fmt(w.mon)}</span>${w.now?`<span class="nowtag">This week</span>`:""}</div><div>${all?`<ul class="items">${all}</ul>`:`<span class="empty">No lessons planned</span>`}${hwh}${ev}</div></article>`;}).join("");
+  return `<details class="term-d${t.weeks.every(w=>w.end<=today)&&!hold?" past":""}" id="term-${ti}"${isOpen?" open":""}><summary><span class="tn">${t.name}<small>${t.range}</small></span><span class="chev">›</span><span class="ts"><span>${pills}${nAs?` · ${nAs} assessment${nAs>1?"s":""}`:""}</span></span></summary><div class="tbody">${rows}${t.after?`<div class="hol">${t.after}</div>`:""}</div></details>`;}).join("");
 
 
 const termsEl=document.getElementById("terms");termsEl.classList.add("terms-wrap");
