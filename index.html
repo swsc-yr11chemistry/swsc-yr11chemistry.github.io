@@ -413,11 +413,19 @@ header .lede{font-family:var(--display);font-style:italic;font-size:17px;color:v
 .hwline .lbl,.hwline li.h .lbl{color:var(--ink)!important;font-weight:500}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.h{background:#2a2140;color:#c9b6ff}}
 :root[data-theme="dark"] .tag.h{background:#2a2140;color:#c9b6ff}
+.welbtn{margin-right:auto;background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.party{position:fixed;inset:0;z-index:1000;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.party b{font-size:clamp(96px,24vw,180px);line-height:1;animation:partypop .5s cubic-bezier(.2,1.6,.4,1) both}
+.party i{position:absolute;left:50%;top:50%;font-style:normal;font-size:28px;animation:partyfly 1.4s ease-out both}
+@keyframes partypop{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+@keyframes partyfly{from{transform:translate(-50%,-50%) scale(.4)}70%{opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(360deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.party b{animation:none}.party i{display:none}}
+@media print{.party{display:none!important}}
 .cov .also{margin:8px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--surface);font-size:14px}
 </style>
 
 <div class="wrap">
-  <div class="toprow"><div class="r"><button class="pbtn" id="printOutline" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>Print outline</button><a class="pbtn" href="print.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>Print lessons</a></div></div>
+  <div class="toprow"><button class="pbtn welbtn" id="welcomeBtn" type="button">Welcome</button><div class="r"><button class="pbtn" id="printOutline" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>Print outline</button><a class="pbtn" href="print.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>Print lessons</a></div></div>
   <header>
     <div class="eyebrow">VCE Chemistry · Course outline</div>
     <h1>Chemistry Units 1 and 2</h1>
@@ -618,6 +626,23 @@ document.getElementById("freset").onclick=()=>{active=new Set();apply();};
 apply();
 })();
 </script>
+<script>(function(){
+var btn=document.getElementById("welcomeBtn"),box=null,timer;
+btn.addEventListener("click",function(){
+  clearTimeout(timer);if(box)box.remove();
+  box=document.createElement("div");box.className="party";box.setAttribute("role","status");
+  box.innerHTML='<b role="img" aria-label="Celebration">\u{1F389}</b>';
+  var icons=["\u{1F38A}","\u2728","\u2B50","\u{1F388}"];
+  for(var n=0;n<24;n++){
+    var bit=document.createElement("i"),a=n/24*Math.PI*2,d=140+Math.random()*180;
+    bit.textContent=icons[n%icons.length];bit.setAttribute("aria-hidden","true");
+    bit.style.setProperty("--x",Math.cos(a)*d+"px");bit.style.setProperty("--y",Math.sin(a)*d+"px");
+    box.appendChild(bit);
+  }
+  document.body.appendChild(box);
+  timer=setTimeout(function(){box.remove();box=null;},2000);
+});
+})();</script>
 <script>(function(){
 var saved=null;
 function prep(){if(saved)return;var tw=document.getElementById("terms");
